@@ -24,15 +24,7 @@ Mechanical engineering student at Missouri University of Science and Technology 
 - `img/`: project photos and CAD images
 - `aditya.jpg`: profile photo
 - `Aditya_Yadav_Portfolio.pdf`: 12-page PDF version
-- `.nojekyll`: tells GitHub Pages to serve the files as they are
 
-## Publish with GitHub Pages
-
-1. Create a **public** repository named exactly `YOUR-USERNAME.github.io`.
-2. Upload every file in this folder (including `.nojekyll` and the `img` folder) and commit.
-3. Open **Settings → Pages**, set Source to **Deploy from a branch**, then pick branch `main` and folder `/ (root)`. Save.
-4. After about a minute the site is live at `https://adityayadav7ay.github.io`.
-
-To update the site, upload a changed file over the old one and commit. The site refreshes within a minute or two.
+The site is served by GitHub Pages from the `main` branch.
 
 © 2026 Aditya Yadav
