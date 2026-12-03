@@ -242,6 +242,19 @@
   .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.status{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--ink);padding:2px 8px;color:var(--ink);background:var(--card)}
+.status::before{content:"\25CF";margin-right:6px;color:var(--accent)}
+.dec{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.dec div{border:1px solid var(--line);background:var(--paper);padding:9px 11px;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.dec small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--accent-ink);text-transform:uppercase;margin-bottom:3px}
+.minihead{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:22px 0 4px}
+.calc{background:var(--card);border:1.5px solid var(--ink);padding:12px 14px;font-family:var(--mono);font-size:13px;line-height:1.75;color:var(--ink-2)}
+.calc b{color:var(--ink)}
+.res.wide{grid-column:1/-1;display:grid;grid-template-columns:1.9fr 1fr;gap:26px;align-items:start}
+.res.wide .txt{display:flex;flex-direction:column;gap:10px}
+.res.wide .ph img{aspect-ratio:3/4}
+.mtable.left td,.mtable.left th{text-align:left;font-family:var(--body,inherit);font-size:13px;vertical-align:top}
+@media (max-width:820px){.res.wide{grid-template-columns:1fr}.dec{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -277,7 +290,7 @@
       <div>
         <div class="eyebrow">Mechanical Engineering · Missouri S&amp;T</div>
         <h1 class="name"><span>Aditya</span><span>Yadav</span></h1>
-        <p class="lede">I design, build and test mechanical hardware: <b>CAD and CNC setups</b>, <b>fixtures and prototypes</b>, <b>failure analysis on returned parts</b> and <b>FEA/CFD simulation</b>. Two industry roles and four research projects so far.</p>
+        <p class="lede">I design, build and test mechanical hardware: <b>CAD and CNC setups</b>, <b>fixtures and prototypes</b>, <b>failure analysis on returned parts</b> and <b>FEA/CFD simulation</b>. Two industry roles and four undergraduate research roles so far.</p>
         <div class="cta">
           <a class="btn primary" href="#work">See selected work →</a>
           <a class="btn" href="Aditya_Yadav_Resume.pdf" target="_blank" rel="noopener">View resume ↗</a>
@@ -333,7 +346,7 @@
 
     <article id="case-relay" class="case reveal" data-cat="design quality">
       <div class="body">
-        <div class="meta"><span class="pill">Electromechanical design</span><span>ESDEMC Technology · 2026–present</span></div>
+        <div class="meta"><span class="pill">Electromechanical design</span><span class="status">Working build</span><span>ESDEMC Technology · 2026–present</span></div>
         <h3>Packaging a stackable 12-solenoid high-voltage relay</h3>
         <dl class="psr">
           <dt>Goal</dt><dd>A high-voltage relay with <b>TNC connectors</b> that switches one input to six outputs and holds off <b>−3.5&nbsp;kV DC</b> between contacts.</dd>
@@ -358,13 +371,22 @@
 
     <article id="case-fixture" class="case reveal" data-cat="design mfg">
       <div class="body">
-        <div class="meta"><span class="pill">Design · Manufacturing</span><span>ESDEMC Technology · Jun–Jul 2026</span></div>
+        <div class="meta"><span class="pill">Design · Manufacturing</span><span class="status">Prototype</span><span>ESDEMC Technology · Jun–Jul 2026</span></div>
         <h3>Rev 3 forming fixture for thin copper ground cups</h3>
         <dl class="psr">
           <dt>Problem</dt><dd>An earlier concept showed copper blanks could be pressed to shape with printed tooling on an arbor press. But positioning and trimming by hand raised concerns about <b>alignment, edge quality and dimensional consistency</b>.</dd>
           <dt>What I did</dt><dd>Developed Revision 3: a <b>bench-mounted toggle clamp</b>, <b>four metal guide posts</b> to restrict lateral motion, <b>compression-spring return</b>, an adjustable actuation spindle, <b>modular 3D-printed supports</b> for quick revisions, front loading, and a shared base for the actuator and forming station.</dd>
           <dt>Result</dt><dd>A working physical prototype with guided motion and spring return that forms the copper cups. For the next stage I built a <b>toggle-clamp trimming prototype</b> and wrote its requirements: accurate location, close flange support, a positive travel stop and <b>hardened cutting inserts</b>, since plastic tooling won’t shear copper cleanly. Trimming validation and repeatability are still open.</dd>
         </dl>
+        <div class="minihead">Rev 3 design decisions → why</div>
+        <div class="dec">
+          <div><small>Toggle clamp</small>A repeatable forming stroke from a stable, bench-mounted actuator</div>
+          <div><small>4 metal guide posts</small>Keep the punch from moving sideways, so the cup forms centered</div>
+          <div><small>Compression springs</small>Return the tool automatically after every stroke</div>
+          <div><small>Modular printed supports</small>Revise or replace one part without rebuilding the fixture</div>
+          <div><small>Shared base + front loading</small>Keep actuator and die aligned; load blanks quickly and safely</div>
+          <div><small>Hardened inserts (trim stage)</small>Printed plastic can’t shear copper cleanly, so the cutting edge must be metal</div>
+        </div>
         <div class="chips"><span>SolidWorks</span><span>Fixture design</span><span>Mechanisms</span><span>3D printing</span><span>Process development</span></div>
       </div>
       <div class="fig">
@@ -380,7 +402,7 @@
 
     <article id="case-cnc" class="case reveal" data-cat="mfg quality">
       <div class="body">
-        <div class="meta"><span class="pill">Manufacturing</span><span>ESDEMC Technology · 2026</span></div>
+        <div class="meta"><span class="pill">Manufacturing</span><span>ESDEMC Technology · 2026</span><span class="status">Verified</span></div>
         <h3>Calibrating a CNC X-axis: 94.8% less positioning error</h3>
         <dl class="psr">
           <dt>Problem</dt><dd>A commanded <b>300&nbsp;mm</b> X-axis move produced only <b>299.235&nbsp;mm</b> of travel, an error of 0.765&nbsp;mm that would throw off hole placement and pockets.</dd>
@@ -398,12 +420,13 @@
           <tr class="hl"><td>Absolute error</td><td>0.765 mm</td><td>0.040 mm</td></tr>
         </table>
         <div style="display:flex;align-items:baseline;gap:12px;margin-top:6px"><span class="bignum">−94.8%</span><span class="mono" style="font-size:12.5px;color:var(--ink-3)">absolute error</span></div>
+        <div class="calc"><b>Steps-per-unit correction</b><br>new = old × commanded ÷ measured<br>&nbsp;&nbsp;&nbsp;&nbsp;= old × 300 ÷ 299.235<br>&nbsp;&nbsp;&nbsp;&nbsp;≈ <b>1.00256 × old</b><br>Re-measured after the change: 300.040&nbsp;mm</div>
       </div>
     </article>
 
     <article id="case-pcb" class="case reveal" data-cat="mfg">
       <div class="body">
-        <div class="meta"><span class="pill">Manufacturing · CAM</span><span>ESDEMC Technology · 2026</span></div>
+        <div class="meta"><span class="pill">Manufacturing · CAM</span><span class="status">In progress</span><span>ESDEMC Technology · 2026</span></div>
         <h3>CNC-machining a custom FR-4 contact board</h3>
         <dl class="psr">
           <dt>Problem</dt><dd>The relay’s copper-clad FR-4 board (six peripheral contacts and one central contact) is machined, not etched. Large areas of copper and substrate must come off <b>without damaging small conductive features</b>, at shallow, tightly controlled depths.</dd>
@@ -429,7 +452,7 @@ G1 X12.414 Y8.125   <span class="c">; tiny segment</span>
 
     <article id="case-cable" class="case reveal" data-cat="design mfg">
       <div class="body">
-        <div class="meta"><span class="pill">Tooling · Design spec</span><span>ESDEMC Technology · Sep 2026</span></div>
+        <div class="meta"><span class="pill">Tooling · Design spec</span><span class="status">Design stage</span><span>ESDEMC Technology · Sep 2026</span></div>
         <h3>Two-stage wire trimming tool for relay cables</h3>
         <dl class="psr">
           <dt>Problem</dt><dd>Shielded cables for the relay were prepped by hand with manual measuring, which made stripped lengths vary and risked nicking the copper braid or center conductor.</dd>
@@ -455,7 +478,7 @@ G1 X12.414 Y8.125   <span class="c">; tiny segment</span>
 
     <article id="case-failure" class="case reveal" data-cat="quality">
       <div class="body">
-        <div class="meta"><span class="pill">Quality &amp; Test</span><span>Parker Hannifin — Sporlan · May 2025–Jan 2026</span></div>
+        <div class="meta"><span class="pill">Quality &amp; Test</span><span>Parker Hannifin — Sporlan · May 2025–Jan 2026</span><span class="status">Completed</span></div>
         <h3>Returned-valve failure analysis and root cause</h3>
         <dl class="psr">
           <dt>Problem</dt><dd>Returned fluid-control products needed a verdict: manufacturing defect, wear, contamination, installation conditions or something else. That verdict drives warranty disposition and corrective action.</dd>
@@ -480,7 +503,7 @@ G1 X12.414 Y8.125   <span class="c">; tiny segment</span>
 
     <article id="case-rppm" class="case reveal" data-cat="data quality">
       <div class="body">
-        <div class="meta"><span class="pill">Data &amp; Automation</span><span>Parker Hannifin — Sporlan · 2025–2026</span></div>
+        <div class="meta"><span class="pill">Data &amp; Automation</span><span>Parker Hannifin — Sporlan · 2025–2026</span><span class="status">Completed</span></div>
         <h3>Warranty data analysis and quality-reporting automation</h3>
         <dl class="psr">
           <dt>Problem</dt><dd>Plant quality metrics (RPPM and IPMLS) depend on complaint records being coded consistently. Manual processing of recurring reports was slow and risked inconsistent classification.</dd>
@@ -503,14 +526,47 @@ G1 X12.414 Y8.125   <span class="c">; tiny segment</span>
       </div>
     </article>
 
+    <article id="case-clamp" class="case reveal" data-cat="quality design">
+      <div class="body">
+        <div class="meta"><span class="pill">Reliability · Polymers</span><span>ESDEMC Technology · 2026</span><span class="status">Analysis + test plan</span></div>
+        <h3>Why bolts lose clamp load in 3D-printed assemblies</h3>
+        <dl class="psr">
+          <dt>Problem</dt><dd>Bolts tightened to spec in assemblies with printed plastic parts <b>lost clamping force over hours or days</b> without visibly turning.</dd>
+          <dt>Mechanism</dt><dd>Under sustained compression the polymer embeds, creeps and relaxes, so the clamped stack gets slightly thinner.</dd>
+          <dt>Model</dt><dd>I treated the bolt and printed part as <b>springs in series</b>. A small thickness loss δ releases bolt stretch, and preload drops by about <b>ΔF ≈ δ · k<sub>b</sub>k<sub>p</sub> / (k<sub>b</sub> + k<sub>p</sub>)</b>.</dd>
+          <dt>So</dt><dd>A stiff bolt clamping a thin stack has little stretch to give, so hundredths of a millimeter of creep can cost a large share of preload. Two levers: <b>stop δ</b>, or <b>make the joint tolerate δ</b>.</dd>
+          <dt>Test plan</dt><dd>Compare PLA, PETG and ABS parts, each with a plain washer, a Belleville washer and a compression limiter, at the same torque, and track retained clamp load over time and temperature. <i>Results not yet measured; this is analysis and a plan.</i></dd>
+        </dl>
+        <div class="chips"><span>Bolted joints</span><span>Polymer creep</span><span>Stiffness modelling</span><span>Test planning</span></div>
+      </div>
+      <div class="fig">
+        <div class="cap">Fig. — Load path, and the fixes I weighed</div>
+        <svg viewBox="0 14 440 196" width="100%" role="img" aria-label="Bolted joint sketch: on the left, printed plastic parts carry the clamp load and creep thins the stack by delta; on the right, a metal compression limiter carries the load" style="display:block;font-family:'IBM Plex Mono',monospace;background:#fff;border:1.5px solid var(--ink)">
+<g fill="none" stroke="#14202B" stroke-width="1.6">
+ <rect x="40" y="62" width="150" height="34" fill="#F3E3D6"/><rect x="40" y="96" width="150" height="34" fill="#F3E3D6"/>
+ <rect x="104" y="40" width="22" height="112" fill="#D9DEE2"/><rect x="88" y="28" width="54" height="14" fill="#D9DEE2"/><rect x="92" y="150" width="46" height="14" fill="#D9DEE2"/>
+ <rect x="240" y="62" width="150" height="34" fill="#F3E3D6"/><rect x="240" y="96" width="150" height="34" fill="#F3E3D6"/>
+ <rect x="296" y="62" width="38" height="68" fill="#A9B6C0"/>
+ <rect x="304" y="40" width="22" height="112" fill="#D9DEE2"/><rect x="288" y="28" width="54" height="14" fill="#D9DEE2"/><rect x="292" y="150" width="46" height="14" fill="#D9DEE2"/>
+</g>
+<g font-size="10" fill="#14202B">
+ <text x="40" y="190">Plastic carries the clamp load:</text><text x="40" y="203" fill="#C2541C">creep shrinks the stack by δ</text>
+ <text x="240" y="190">Metal sleeve carries the load:</text><text x="240" y="203" fill="#C2541C">plastic barely stressed</text>
+ <text x="136" y="54">printed parts</text><text x="336" y="54">limiter</text>
+</g></svg>
+        <table class="mtable left">
+          <tr><th>Fix</th><th>Why it helps</th><th>Trade-off</th></tr>
+          <tr><td>Metal compression limiter</td><td>Load goes through metal, not plastic</td><td>Extra part; designed-in bore</td></tr>
+          <tr><td>Belleville washer</td><td>Stored spring travel keeps tension as the joint settles</td><td>Limited travel; size to the load</td></tr>
+          <tr><td>Larger bearing area</td><td>Lower contact stress, less embedment</td><td>Needs space</td></tr>
+          <tr><td>Material choice</td><td>PETG, ABS or engineering polymers resist heat and creep better than PLA</td><td>Harder printing; cost</td></tr>
+          <tr><td>Controlled re-torque</td><td>Recovers load lost to early settling</td><td>Doesn’t stop ongoing creep</td></tr>
+        </table>
+      </div>
+    </article>
+
     <h3 class="subhead reveal">More engineering work</h3>
     <div class="res-grid more">
-      <div class="res reveal" data-cat="quality design">
-        <span class="pill" style="align-self:flex-start">Reliability · Polymers</span>
-        <h3>Why bolts lose clamp load in 3D-printed assemblies</h3>
-        <p>Investigated why fasteners tightened to spec lose preload over hours or days without visibly turning. I modelled the bolt and printed part as springs in series, showed how small thickness losses from embedment and creep cut bolt tension, and weighed fixes: <b>metal compression limiters, Belleville washers, bearing geometry, material choice (PLA, PETG, ABS and engineering polymers) and controlled re-torque</b>. I also outlined comparative tests. This is analysis and a test plan, not yet measured results.</p>
-        <span class="where">ESDEMC Technology · 2026</span>
-      </div>
       <div class="res reveal" data-cat="mfg">
         <span class="pill" style="align-self:flex-start">CNC</span>
         <h3>CNC drilling setups for three materials</h3>
@@ -611,11 +667,19 @@ G1 X12.414 Y8.125   <span class="c">; tiny segment</span>
         <p>Worked with B-spline airfoil representations and generative adversarial networks to create and evaluate candidate shapes with fewer costly aerodynamic runs. Also prepared control-and-state trajectory data for generative models of dynamic-system behavior. Python and CUDA.</p>
         <span class="where">Physical AI Lab (PHLAI) · Sep 2024–Jun 2025</span>
       </div>
-      <div class="res reveal" data-cat="quality">
+      <div class="res wide reveal" data-cat="quality">
+        <div class="txt">
         <span class="pill" style="align-self:flex-start">Flight hardware</span>
         <h3>NASA eclipse balloon payload, flown to 35 km</h3>
-        <p>Helped with sensor integration, wiring, mechanical mounting, ground testing and launch prep for a stratospheric payload with radiation and atmospheric sensors on Arduino data acquisition. The flight reached about 35&nbsp;km (115,000&nbsp;ft); I analyzed cosmic-ray variation in MATLAB and Python.</p>
-        <span class="where">NASA Nationwide Eclipse Ballooning Project · Jan–Jun 2025</span>
+        <dl class="psr" style="margin-top:6px">
+          <dt>Payload</dt><dd>A stratospheric payload with <b>radiation and atmospheric sensors</b> on Arduino data acquisition, flown as a string of boxes below the balloon and parachute.</dd>
+          <dt>My role</dt><dd><b>Sensor integration, wiring and mechanical mounting</b>, ground testing of the assembly, and launch preparation.</dd>
+          <dt>Flight</dt><dd>Reached about <b>35&nbsp;km (115,000&nbsp;ft)</b>.</dd>
+          <dt>Analysis</dt><dd>Analyzed <b>cosmic-ray variation</b> from the flight data in MATLAB and Python.</dd>
+        </dl>
+        <span class="where">NASA Nationwide Eclipse Ballooning Project · Missouri S&amp;T team · Jan–Jun 2025</span>
+        </div>
+        <figure class="ph"><img src="img/balloon_launch.jpg" alt="High-altitude balloon climbing into a clear blue sky, trailing a parachute and a string of payload boxes" loading="lazy"><figcaption>Launch: balloon, parachute and the payload string climbing out</figcaption></figure>
       </div>
     </div>
   </div>
