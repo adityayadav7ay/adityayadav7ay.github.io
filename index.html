@@ -33,9 +33,9 @@ h1,h2,h3{font-family:var(--sans);color:var(--ink);margin:0;line-height:1.08}
 .btn{display:inline-block;font:600 18px var(--sans);padding:10px 18px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;background:#fff}
 .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn:hover{border-color:var(--blue);color:var(--blue)}.btn.primary:hover{background:#1C3784;color:#fff}
-.nav .btn{padding:6px 14px;font-size:17px}
+.nav .btn{padding:6px 14px;font-size:17px}.nav .btn+.btn{margin-left:-16px}
 /* hero */
-.hero{padding:72px 0 40px}
+.hero{padding:72px 0 48px}
 .hero .wrap{display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:end}
 .hero h1{font-size:clamp(56px,8vw,104px);font-weight:700;letter-spacing:-.01em}
 .hero .lead{font-size:24px;line-height:1.45;color:var(--ink);max-width:30em;margin:22px 0 14px}
@@ -43,6 +43,16 @@ h1,h2,h3{font-family:var(--sans);color:var(--ink);margin:0;line-height:1.08}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
 .hero .photo{margin:0}
 .hero .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;display:block}
+/* featured */
+.featured{padding:8px 0 56px}
+.featured h2{font-size:26px;font-weight:600;margin-bottom:14px;padding-bottom:10px;border-bottom:3px solid var(--ink)}
+.feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.feat{display:block;text-decoration:none;color:var(--body)}
+.feat img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#E9EDF3}
+.feat img.contain{object-fit:contain}
+.feat h3{font-size:25px;margin:14px 0 4px}
+.feat p{margin:0;font-size:16px;color:var(--mute)}
+.feat:hover h3,.feat:focus-visible h3{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
 /* ledger */
 .ledger{padding:8px 0 64px}
 .ledger h2{font-size:26px;font-weight:600;margin-bottom:10px}
@@ -152,7 +162,8 @@ table.skills td .ev{display:block;font-size:15px;color:var(--mute);margin-top:2p
 .lb{position:fixed;inset:0;background:rgba(20,27,36,.92);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:50;padding:24px;cursor:zoom-out}
 .lb.open{display:flex}.lb img{max-width:94vw;max-height:84vh;object-fit:contain;background:#fff}.lb p{color:#E8EDF2;margin-top:12px}
 @media (max-width:900px){
- .nav a.l{display:none}
+ .nav a.l,.hm{display:none}.nav .wrap{gap:26px;padding:0 20px}
+ .feat-grid{grid-template-columns:minmax(0,1fr);gap:18px}.feat{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}.feat h3{margin-top:0;font-size:22px}
  .hero{padding-top:40px}.hero .wrap{grid-template-columns:1fr;gap:28px}.hero .photo{max-width:200px;order:-1}
  .ledger table,.ledger tbody,.ledger tr,.ledger th,.ledger td{display:block;width:auto}
  .ledger tr{padding:14px 0;border-bottom:1px solid var(--line)}.ledger th,.ledger td{border:0;padding:2px 0;text-align:left}
@@ -170,7 +181,7 @@ table.skills td .ev{display:block;font-size:15px;color:var(--mute);margin-top:2p
 <nav class="nav" aria-label="Main"><div class="wrap">
 <a class="me" href="#top">Aditya Yadav</a>
 <a class="l" href="#work">Work</a><a class="l" href="#research">Research</a><a class="l" href="#experience">Experience</a><a class="l" href="#about">About</a>
-<a class="btn" href="Aditya_Yadav_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+<a class="btn" href="Aditya_Yadav_Portfolio.pdf" target="_blank" rel="noopener"><span class="hm">Portfolio </span>PDF</a><a class="btn primary" href="Aditya_Yadav_Resume.pdf" target="_blank" rel="noopener">Resume</a>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -182,6 +193,14 @@ table.skills td .ev{display:block;font-size:15px;color:var(--mute);margin-top:2p
 </div>
 <figure class="photo"><img src="aditya.jpg" alt="Aditya Yadav in a white shirt and tie, holding his suit jacket, on a park path"></figure>
 </div></header>
+
+<section class="featured" aria-labelledby="feat"><div class="wrap">
+<h2 id="feat">Featured projects</h2>
+<div class="feat-grid">
+<a class="feat" href="#case-relay"><img class="contain" src="img/relay_front.png" alt="SolidWorks section of the relay: solenoids, TNC connectors and bridging contacts"><div><h3>High-voltage relay packaging</h3><p>Design. Breakdown voltage went from 1.4 kV to over 4 kV in team tests.</p></div></a>
+<a class="feat" href="#case-fixture"><img src="img/fixture_rev3.jpg" alt="Rev 3 forming fixture with toggle clamp, guide posts and springs"><div><h3>Copper forming fixture</h3><p>Manufacturing. A guided toggle-clamp fixture I designed, built and iterated.</p></div></a>
+<a class="feat" href="#case-failure"><img src="img/pk_leak.jpg" alt="Returned valve submerged during a bubble leak test"><div><h3>Returned-valve failure analysis</h3><p>Test and quality. About 90 units torn down; one new failure mode found.</p></div></a>
+</div></div></section>
 
 <section class="ledger" aria-labelledby="led"><div class="wrap">
 <h2 id="led">Measured results</h2>
@@ -209,12 +228,12 @@ table.skills td .ev{display:block;font-size:15px;color:var(--mute);margin-top:2p
 <g class="tick"><text x="190" y="172">0</text><text x="260" y="172">1</text><text x="330" y="172">2</text><text x="400" y="172">3</text><text x="470" y="172">4</text><text x="540" y="172">5 kV</text></g>
 <line class="target" x1="435" y1="18" x2="435" y2="150"/><text class="tgt" x="439" y="28">3.5 kV target</text>
 <text class="lab" x="0" y="66">SMA switch rebuilt</text><text class="lab" x="0" y="82">with TNC connectors</text>
-<rect class="rng" x="288" y="58" width="154" height="20"/><text class="val" x="288" y="50">1.4–3.6 kV</text>
+<rect class="rng" x="288" y="58" width="154" height="20"/><text class="val" x="288" y="50">1.4–3.6 kV across tests</text>
 <text class="lab" x="0" y="118">Longer Delrin plunger</text><text class="lab" x="0" y="134">(bigger contact gap)</text>
 <rect class="ok" x="190" y="112" width="280" height="20"/><path class="ok" d="M470,112 L486,122 L470,132 Z"/><text class="val okt" x="494" y="127">&gt;4 kV</text>
 </svg><figcaption>Team breakdown tests. Coating, tape and grease didn’t fix it; a bigger contact gap did.</figcaption></figure></div>
-    <div class="txt"><dl class="psr"><dt>Goal</dt><dd>A relay with TNC connectors that switches one input to six outputs and holds off −3.5 kV DC between contacts.</dd><dt>What I did</dt><dd>Packaged a hexagon of six latching solenoids whose plungers push bridging contacts onto the board: mounting, hole patterns, interference checks and the contact board’s CNC strategy. Two units always work together, so I designed one 3D-printed holder for all 12 on a tighter plunger pattern, sized to drop into an existing filter-module site.</dd><dt>Result</dt><dd>The new relay switches as designed. TDR testing then guided ground-plane and trace tuning.</dd><dt>Lesson</dt><dd>When fixes stop moving the number, change the architecture.</dd></dl><details><summary>How testing drove the design</summary><div class="det"><ol class="steps"><li>An SMA switch rebuilt with TNC connectors held only 1.4–3.6 kV, even with conformal coating, tape, deburring and dielectric grease.</li>
-<li>A longer Delrin plunger opened the contact gap and pushed breakdown past 4 kV.</li>
+    <div class="txt"><dl class="psr"><dt>Goal</dt><dd>A relay with TNC connectors that switches one input to six outputs and holds off −3.5 kV DC between contacts.</dd><dt>What I did</dt><dd>Packaged a hexagon of six latching solenoids whose plungers push bridging contacts onto the board: mounting, hole patterns, interference checks and the contact board’s CNC strategy.</dd><dt>Scale-up</dt><dd>Two units always work together, so I designed one 3D-printed holder for all 12 on a tighter plunger pattern, sized to drop into an existing filter-module site.</dd><dt>Result</dt><dd>The new relay switches as designed. TDR testing then guided ground-plane and trace tuning.</dd><dt>Lesson</dt><dd>When fixes stop moving the number, change the architecture.</dd></dl><details><summary>How testing drove the design</summary><div class="det"><ol class="steps"><li>An SMA switch rebuilt with TNC connectors broke down anywhere from 1.4 to 3.6 kV across tests, even with conformal coating, tape, deburring and dielectric grease. The top of that range barely cleared the 3.5 kV target, so results were inconsistent and there was no margin.</li>
+<li>A test with a longer Delrin plunger, which opens a bigger contact gap, held past 4 kV. That test is the source of the 4 kV+ figure.</li>
 <li>The team built that larger gap into a new architecture: latching solenoids that drop contacts onto a PCB. The first working prototype ran on Nov 10, 2026.</li>
 <li>TDR measurements then guided ground-plane and trace changes on the board.</li></ol></div></details></div>
   </div>
@@ -261,7 +280,7 @@ table.skills td .ev{display:block;font-size:15px;color:var(--mute);margin-top:2p
 <tr><td>Commanded</td><td>300.000 mm</td><td>300.000 mm</td></tr>
 <tr><td>Measured</td><td>299.235 mm</td><td>300.040 mm</td></tr>
 <tr class="em"><td>Error</td><td>0.765 mm</td><td>0.040 mm</td></tr></tbody></table></div>
-    <div class="txt"><dl class="psr"><dt>Problem</dt><dd>A commanded 300 mm move travelled only 299.235 mm, enough to throw off hole placement and pockets.</dd><dt>What I did</dt><dd>Corrected the controller’s steps-per-unit from the measured travel, then ran the same move again.</dd><dt>Result</dt><dd>300.040 mm on re-measurement.</dd></dl><details><summary>The calculation</summary><div class="det"><p class="formula">new steps/unit = old × commanded ÷ measured = old × 300 ÷ 299.235 ≈ 1.00256 × old</p></div></details></div>
+    <div class="txt"><dl class="psr"><dt>Problem</dt><dd>A commanded 300 mm move travelled only 299.235 mm, enough to throw off hole placement and pockets.</dd><dt>What I did</dt><dd>Corrected the controller’s steps-per-unit from the measured travel, then ran the same move again.</dd><dt>Result</dt><dd>300.040 mm on re-measurement.</dd><dt>Next</dt><dd>Repeat the move several times and record the measuring instrument, so the fix has a repeatability figure and not only a before and after.</dd></dl><details><summary>The calculation</summary><div class="det"><p class="formula">new steps/unit = old × commanded ÷ measured = old × 300 ÷ 299.235 ≈ 1.00256 × old</p></div></details></div>
   </div>
 </article>
 <article id="case-pcb" class="case" data-cat="mfg">
@@ -448,6 +467,9 @@ G1 X12.414 Y8.125   ; tiny segment
  lb.addEventListener('click',function(){lb.classList.remove('open');});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open');});
  var btns=document.querySelectorAll('.filters button'),cases=document.querySelectorAll('#work .case');
+ function reveal(hash){var t=hash&&hash.length>1&&document.getElementById(hash.slice(1));if(t&&t.hidden){btns[0].click();t.scrollIntoView();}}
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)setTimeout(function(){reveal(a.getAttribute('href'));},0);});
+ window.addEventListener('hashchange',function(){reveal(location.hash);});
  btns.forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f;
   btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
   cases.forEach(function(c){c.hidden=!(f==='all'||c.dataset.cat.split(' ').indexOf(f)>-1);});});});
