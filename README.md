@@ -24,7 +24,7 @@ Mechanical engineering student at Missouri University of Science and Technology 
 - `index.html`: the whole site in one page (styles and scripts inline)
 - `img/`: project photos and CAD images
 - `aditya.jpg`: profile photo
-- `Aditya_Yadav_Portfolio.pdf`: 12-page PDF version
+- `Aditya_Yadav_Portfolio.pdf`: 13-page PDF version
 - `Aditya_Yadav_Resume.pdf`: one-page resume (phone number left off the public copy)
 
 The site is served by GitHub Pages from the `main` branch.
