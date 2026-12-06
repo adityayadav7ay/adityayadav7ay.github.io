@@ -651,35 +651,16 @@ G1 X12.414 Y8.125   <span class="c">; tiny segment</span>
         <dl class="psr">
           <dt>Goal</dt><dd>Predict how the cylinder behaves under <b>axial compression</b>: stress distribution, plastic deformation of the internal webs, stress concentrations at discontinuities, and reaction force versus applied displacement.</dd>
           <dt>Geometry</dt><dd>Cleaned the CAD in Inventor and Fusion 360, removed features that don’t affect the structural response, and built a <b>half-model on the mid-plane symmetry</b> to cut element count and run time while keeping the critical regions.</dd>
-          <dt>Material</dt><dd>Steel (E = 190&nbsp;GPa, ν = 0.30, ρ = 7,900&nbsp;kg/m³) with <b>multilinear isotropic hardening from test data</b>, converted from engineering to true stress and true plastic strain.</dd>
-          <dt>Mesh</dt><dd><b>Hex-dominant and sweep meshes</b> with local refinement at discontinuities, targeting about 0.5–1.0&nbsp;mm in the body and 0.2–0.3&nbsp;mm in the X-web critical regions, plus a mesh-convergence check.</dd>
-          <dt>Loading</dt><dd><b>Implicit Transient Structural</b>: bottom restrained, velocity-controlled displacement on top (−0.05&nbsp;mm/s), symmetry on the cut plane. Outputs: equivalent stress, equivalent plastic strain, total deformation and reaction force.</dd>
+          <dt>Material</dt><dd>Steel (E = 190&nbsp;GPa, ν = 0.30, ρ = 7,900&nbsp;kg/m³) with <b>multilinear isotropic hardening from a 61-point test curve</b> (about 1,567 to 2,149&nbsp;MPa over 0–6% plastic strain), cut to 10 points for Explicit Dynamics.</dd>
+          <dt>Mesh</dt><dd><b>Hex-dominant and sweep meshes</b> with local refinement at discontinuities, targeting about 0.5–1.0&nbsp;mm in the body and 0.2–0.3&nbsp;mm in the X-web critical regions.</dd>
+          <dt>Loading</dt><dd><b>Implicit Transient Structural</b>: compression-only support on one flat face, 0.05&nbsp;mm/s velocity on the other, symmetry on the cut plane. Outputs: equivalent stress, equivalent plastic strain, total deformation and reaction force.</dd>
           <dt>Explicit</dt><dd>Started an <b>Explicit Dynamics cube-compression benchmark</b> to learn how mesh size, mass scaling and energy balance behave before moving to the full cylinder.</dd>
-          <dt>Status</dt><dd>Modeling workflow built and documented. Still open: the cube benchmark, a quantitative mesh-convergence study and comparison with test data. <i>No result numbers are shown here for that reason.</i></dd>
+          <dt>Status</dt><dd>Coarse-mesh implicit runs solved; finer meshes and the explicit model are still open, along with a mesh-convergence study and comparison with test data. <i>No result numbers are shown here for that reason.</i></dd><dt>Debugging</dt><dd>Worked through Hex Dominant failures, pyramid and triangle warnings, rigid-body and MPC constraint conflicts, remote BCs scoped to too many elements, and “energy too high” in Explicit.</dd>
         </dl>
         <div class="chips"><span>ANSYS Transient Structural</span><span>Explicit Dynamics</span><span>Nonlinear plasticity</span><span>Meshing</span><span>Inventor · Fusion 360</span></div>
       </div>
       <div class="fig">
-        <div class="cap">Fig. — Model setup (schematic, not the research geometry)</div>
-        <svg viewBox="0 0 420 230" width="100%" role="img" aria-label="Schematic cross-section of a cylinder with an internal X-shaped web, with the half-model symmetry plane and compression load marked" style="display:block;background:#fff;border:1.5px solid var(--ink);font-family:'IBM Plex Mono',monospace">
-<g transform="translate(120,118)" fill="none" stroke="#14202B" stroke-width="2">
- <circle r="78" fill="#E9EDF0"/><circle r="66" fill="#fff"/>
- <path d="M-47,-47 L47,47 M-47,47 L47,-47" stroke-width="7" stroke="#A9B6C0"/>
- <path d="M-47,-47 L47,47 M-47,47 L47,-47" stroke-width="1.4"/>
- <line x1="0" y1="-98" x2="0" y2="98" stroke="#C2541C" stroke-dasharray="5 4" stroke-width="1.6"/>
-</g>
-<g font-size="10" fill="#14202B">
- <text x="20" y="20">CROSS-SECTION (schematic)</text>
- <text x="128" y="222" fill="#C2541C">symmetry plane → half-model</text>
-</g>
-<g transform="translate(300,30)" fill="none" stroke="#14202B" stroke-width="1.6">
- <rect x="0" y="40" width="70" height="120" fill="#E9EDF0"/>
- <line x1="22" y1="40" x2="22" y2="160" stroke="#A9B6C0" stroke-width="3"/><line x1="48" y1="40" x2="48" y2="160" stroke="#A9B6C0" stroke-width="3"/>
- <path d="M35,0 L35,32 M28,24 L35,34 L42,24" stroke="#C2541C" stroke-width="2"/>
- <path d="M-6,160 L76,160" stroke-width="2"/><path d="M0,160 l-6,8 M14,160 l-6,8 M28,160 l-6,8 M42,160 l-6,8 M56,160 l-6,8 M70,160 l-6,8"/>
-</g>
-<g font-size="10" fill="#14202B"><text x="276" y="22">v = −0.05 mm/s</text><text x="284" y="206">bottom restrained</text></g>
-</svg>
+        <figure class="ph"><img src="img/xweb_model.jpg" alt="Illustration: the full cylinder with its internal X-web cut on the mid-plane, and the half model with symmetry on the cut face, 0.05 mm/s on the top face and a compression-only support underneath" loading="lazy"><figcaption>Fig. — Full cylinder cut on its mid-plane into the half model I ran (illustration, not to scale)</figcaption></figure>
         <div class="calc"><b>Test data → ANSYS plasticity input</b><br>σ<sub>t</sub> = σ<sub>e</sub>(1 + ε<sub>e</sub>)<br>ε<sub>t</sub> = ln(1 + ε<sub>e</sub>)<br>ε<sub>p</sub> = ε<sub>t</sub> − σ<sub>t</sub>/E</div>
         <table class="mtable left">
           <tr><th>Explicit check</th><th>Target</th></tr>
