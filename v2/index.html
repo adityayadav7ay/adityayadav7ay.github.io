@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aditya Yadav · Mechanical Engineering Portfolio</title>
+<meta name="description" content="Mechanical engineering student at Missouri S&amp;T. Design, manufacturing, test and quality work: a high-voltage relay, fixtures, CNC, failure analysis and simulation.">
+<meta property="og:title" content="Aditya Yadav · Mechanical Engineering Portfolio">
+<meta property="og:description" content="Hardware I designed, built and tested, with the measured results.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%232546A8'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EAY%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Barlow SC;src:url(fonts/barlow-semi-condensed-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Barlow SC;src:url(fonts/barlow-semi-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Barlow SC;src:url(fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Source Serif;src:url(fonts/source-serif-4-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Source Serif;src:url(fonts/source-serif-4-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Source Serif;src:url(fonts/source-serif-4-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--ink:#1B2430;--body:#36414E;--mute:#66717F;--line:#D6DCE3;--panel:#EEF2F5;--paper:#FFFFFF;--blue:#2546A8;--blue-soft:#E6ECF9;--copper:#9A5B23;
+--sans:"Barlow SC","Arial Narrow",Arial,sans-serif;--serif:"Source Serif",Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--body);font:18px/1.6 var(--serif);-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1,h2,h3{font-family:var(--sans);color:var(--ink);margin:0;line-height:1.08}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.nav .me{font:700 21px var(--sans);color:var(--ink);text-decoration:none;margin-right:auto}
+.nav a.l{font:500 18px var(--sans);color:var(--body);text-decoration:none}
+.nav a.l:hover{color:var(--blue)}
+.btn{display:inline-block;font:600 18px var(--sans);padding:10px 18px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;background:#fff}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:hover{border-color:var(--blue);color:var(--blue)}.btn.primary:hover{background:#1C3784;color:#fff}
+.nav .btn{padding:6px 14px;font-size:17px}
+/* hero */
+.hero{padding:72px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:end}
+.hero h1{font-size:clamp(56px,8vw,104px);font-weight:700;letter-spacing:-.01em}
+.hero .lead{font-size:24px;line-height:1.45;color:var(--ink);max-width:30em;margin:22px 0 14px}
+.hero .facts{color:var(--mute);max-width:36em;margin:0 0 26px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .photo{margin:0}
+.hero .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;display:block}
+/* ledger */
+.ledger{padding:8px 0 64px}
+.ledger h2{font-size:26px;font-weight:600;margin-bottom:10px}
+.ledger table{width:100%;border-collapse:collapse;border-top:3px solid var(--ink)}
+.ledger th,.ledger td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:baseline}
+.ledger th{font:500 20px var(--sans);color:var(--ink);width:30%}
+.ledger td.v{font:600 30px var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap;width:30%}
+.ledger .from{color:var(--mute);font-weight:500}
+.ledger .to-arrow{display:inline-block;width:30px;height:2px;background:var(--mute);margin:0 14px 0 10px;vertical-align:middle;position:relative;top:-3px}.ledger .to-arrow::after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left:9px solid var(--mute);border-right:0}
+.ledger .to{color:var(--blue)}
+.ledger td.n{color:var(--mute);font-size:16px}
+.ledger td.p{text-align:right;font:500 18px var(--sans);white-space:nowrap}
+.ledger .src{font-size:15px;color:var(--mute);margin-top:10px}
+/* sections */
+section.block{padding:64px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:30px}
+.sec-head h2{font-size:46px;font-weight:700}
+.sec-head p{margin:0;color:var(--mute);max-width:34em}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 34px}
+.filters button{font:500 17px var(--sans);padding:6px 14px;border:1.5px solid var(--line);background:#fff;color:var(--body);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+/* case */
+.case{padding:40px 0;border-top:1px solid var(--line)}
+.case:first-of-type{border-top:0;padding-top:8px}
+.case[hidden]{display:none}
+.case-head .where{margin:0 0 6px;color:var(--mute);font-size:16px}
+.case-head h3{font-size:34px;font-weight:700;max-width:24em}
+.feature .case-head h3{font-size:42px}
+.meta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:12px 0 0;font-size:16px;color:var(--mute)}
+.status{font:600 15px var(--sans);padding:2px 10px;border:1.5px solid currentColor}
+.status.ok{color:#1E6A44;background:#E5F2EA}.status.wip{color:#875510;background:#FAEFD9}.status.plan{color:#4B5563;background:#EEF1F4}
+.tldr{font-size:22px;line-height:1.45;color:var(--ink);max-width:40em;margin:18px 0 26px}
+.case-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.feature .case-body{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.figs.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ph.contain img{object-fit:contain;background:#0E1621}
+.figs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.figs > :only-child,.figs .wide,.figs .chart,.figs table,.figs pre{grid-column:1/-1}
+.ph{margin:0;cursor:zoom-in}
+.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--panel)}
+.ph.tall img{aspect-ratio:3/4;object-fit:contain;background:#E9EDF3}
+.ph.wide img{aspect-ratio:16/9;object-fit:contain;background:#F6F7F5}
+figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+dl.psr{margin:0;display:grid;grid-template-columns:118px 1fr;column-gap:18px;row-gap:14px}
+dl.psr dt{font:600 18px var(--sans);color:var(--ink);padding-top:2px}
+dl.psr dd{margin:0}
+details{margin-top:22px;border-top:1px solid var(--line)}
+summary{font:600 18px var(--sans);color:var(--blue);cursor:pointer;padding:14px 0 4px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:18px}
+details[open] summary::before{content:"−"}
+.det{padding-top:8px}
+.det p{margin:0 0 12px}
+.steps{padding-left:22px;margin:14px 0 0}.steps li{margin-bottom:8px}
+table.mt{width:100%;border-collapse:collapse;font-size:16px}
+table.mt th{font:600 16px var(--sans);color:var(--ink);text-align:left;border-bottom:2px solid var(--ink);padding:6px 10px 6px 0}
+table.mt td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top}
+table.mt.big td{font:500 24px var(--sans);font-variant-numeric:tabular-nums;color:var(--ink)}
+table.mt.big tr.em td{color:var(--blue);font-weight:700}
+.formula{font:500 19px var(--sans);color:var(--ink);background:var(--panel);padding:12px 16px}
+pre.code{margin:0;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;background:#1B2430;color:#DDE4EC;padding:16px 18px;overflow:auto}
+.figrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chart{margin:0}.chart svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+.chart .ax line{stroke:#9AA4B1;stroke-width:1.5}.chart .tick text{font-size:14px;fill:#66717F;text-anchor:middle}
+.chart .target{stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4}.chart .tgt{font-size:14px;fill:var(--ink);font-weight:600}
+.chart .lab{font-size:15px;fill:var(--ink)}.chart .lab .hl,.chart text.hl{fill:var(--copper)}
+.chart .rng{fill:#B9C2CD}.chart .ok{fill:var(--blue)}.chart .val{font-size:14px;fill:var(--body)}.chart .okt{fill:var(--blue);font-weight:700;font-size:16px}
+.chart .box rect{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}.chart .arr path{fill:none;stroke:var(--ink);stroke-width:2}
+.chart .bt text{font-size:15px;fill:var(--ink);text-anchor:middle}.chart .bt text:nth-child(even){fill:var(--mute);font-size:14px}
+.chart .cap2{font-size:14px;fill:var(--mute)}
+.small{font-size:15px;color:var(--mute)}
+.minis{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;padding-top:40px;border-top:1px solid var(--line)}
+.mini{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:start}
+.mini:not(:has(figure)){grid-template-columns:1fr}
+.mini .where{margin:0 0 6px;color:var(--mute);font-size:15px}
+.mini h3{font-size:26px;margin-bottom:8px}.mini p{margin:0}
+.mini .ph img{aspect-ratio:3/4}
+/* experience */
+.jobs{display:grid;gap:0}
+.job{display:grid;grid-template-columns:210px 1fr 260px;gap:32px;padding:30px 0;border-top:1px solid var(--line)}
+.job:first-child{border-top:0;padding-top:0}
+.job .when{font:600 19px var(--sans);color:var(--ink)}.job .when span{display:block;font-weight:500;color:var(--mute);font-size:16px}
+.job h3{font-size:28px}.job .org{color:var(--mute);margin:2px 0 10px}
+.job ul{margin:0;padding-left:20px}.job li{margin-bottom:6px}
+.job .ph img{aspect-ratio:16/10}
+/* skills */
+table.skills{width:100%;border-collapse:collapse}
+table.skills th{font:600 20px var(--sans);color:var(--ink);text-align:left;width:220px;padding:14px 18px 14px 0;border-top:1px solid var(--line);vertical-align:top}
+table.skills td{padding:14px 0;border-top:1px solid var(--line)}
+table.skills td .ev{display:block;font-size:15px;color:var(--mute);margin-top:2px}
+/* about */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:56px}
+.about p{margin:0 0 14px;max-width:36em}
+.lead-list{list-style:none;margin:0;padding:0}
+.lead-list li{padding:12px 0;border-top:1px solid var(--line)}.lead-list li:first-child{border-top:0;padding-top:0}
+.lead-list b{font:600 19px var(--sans);color:var(--ink);display:block}
+.lead-list span{font-size:16px;color:var(--mute)}
+/* contact */
+.contact{background:var(--ink);color:#C9D2DC;padding:72px 0}
+.contact h2{color:#fff;font-size:52px;max-width:14em}
+.contact p{max-width:36em;margin:18px 0 28px}
+.contact a{color:#fff}
+.contact .btn{background:transparent;color:#fff;border-color:#fff}.contact .btn.primary{background:#fff;color:var(--ink)}
+.contact .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.foot{padding:22px 0;font-size:14px;color:var(--mute)}
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(20,27,36,.92);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:50;padding:24px;cursor:zoom-out}
+.lb.open{display:flex}.lb img{max-width:94vw;max-height:84vh;object-fit:contain;background:#fff}.lb p{color:#E8EDF2;margin-top:12px}
+@media (max-width:900px){
+ .nav a.l{display:none}
+ .hero{padding-top:40px}.hero .wrap{grid-template-columns:1fr;gap:28px}.hero .photo{max-width:200px;order:-1}
+ .ledger table,.ledger tbody,.ledger tr,.ledger th,.ledger td{display:block;width:auto}
+ .ledger tr{padding:14px 0;border-bottom:1px solid var(--line)}.ledger th,.ledger td{border:0;padding:2px 0;text-align:left}
+ .ledger td.p{text-align:left}
+ .case-body,.feature .case-body,.about,.minis{grid-template-columns:minmax(0,1fr)}
+ .figs.g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .job{grid-template-columns:1fr;gap:12px}
+ .mini{grid-template-columns:140px 1fr}
+ dl.psr{grid-template-columns:1fr;row-gap:4px}dl.psr dd{margin-bottom:10px}
+ .sec-head h2{font-size:38px}.feature .case-head h3,.case-head h3{font-size:30px}
+ table.skills th{display:block;width:auto;padding-bottom:0}table.skills td{display:block;border-top:0}
+}
+</style></head>
+<body>
+<nav class="nav" aria-label="Main"><div class="wrap">
+<a class="me" href="#top">Aditya Yadav</a>
+<a class="l" href="#work">Work</a><a class="l" href="#research">Research</a><a class="l" href="#experience">Experience</a><a class="l" href="#about">About</a>
+<a class="btn" href="../Aditya_Yadav_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<div>
+<h1>Aditya Yadav</h1>
+<p class="lead">Mechanical engineering student. I design hardware, build the fixtures and CNC setups that make it, test it, and find out why it fails.</p>
+<p class="facts">B.S. Mechanical Engineering at Missouri S&amp;T, minors in aerospace engineering and applied mathematics, graduating May 2028. Looking for Summer 2027 internships (May–August) in mechanical design, manufacturing, test or quality. Willing to relocate.</p>
+<div class="cta"><a class="btn primary" href="../Aditya_Yadav_Resume.pdf" target="_blank" rel="noopener">View resume</a><a class="btn" href="mailto:ayrqb@mst.edu">Email me</a><a class="btn" href="https://www.linkedin.com/in/ad-yadav" target="_blank" rel="noopener">LinkedIn</a></div>
+</div>
+<figure class="photo"><img src="../aditya.jpg" alt="Aditya Yadav in a white shirt and tie, holding his suit jacket, on a park path"></figure>
+</div></header>
+
+<section class="ledger" aria-labelledby="led"><div class="wrap">
+<h2 id="led">Measured results</h2>
+<table><tbody><tr><th scope="row">Relay breakdown voltage (team test)</th><td class="v"><span class="from">1.4 kV</span><span class="to-arrow" aria-hidden="true"></span><span class="to">4 kV+</span></td><td class="n">target 3.5 kV</td><td class="p"><a href="#case-relay">High-voltage relay</a></td></tr><tr><th scope="row">CNC X-axis error over 300 mm</th><td class="v"><span class="from">0.765 mm</span><span class="to-arrow" aria-hidden="true"></span><span class="to">0.040 mm</span></td><td class="n">about 95% less</td><td class="p"><a href="#case-cnc">CNC calibration</a></td></tr><tr><th scope="row">Returned units torn down</th><td class="v"><span class="to">~90</span></td><td class="n">one new failure mode, confirmed on 20+ more</td><td class="p"><a href="#case-failure">Failure analysis</a></td></tr><tr><th scope="row">Returns-data rows checked by script</th><td class="v"><span class="to">95,965</span></td><td class="n">3 flagged for recheck</td><td class="p"><a href="#case-rppm">Reporting automation</a></td></tr><tr><th scope="row">Tornado CFD simulations run</th><td class="v"><span class="to">240+</span></td><td class="n">datasets for ML surrogates</td><td class="p"><a href="#case-wham">Tornado CFD</a></td></tr><tr><th scope="row">Balloon payload altitude</th><td class="v"><span class="to">35 km</span></td><td class="n">about 115,000 ft</td><td class="p"><a href="#case-balloon">NASA balloon</a></td></tr></tbody></table>
+<p class="src">Each number links to the project it comes from. Team results are marked as team results.</p>
+</div></section>
+
+<section class="block" id="work"><div class="wrap">
+<div class="sec-head"><h2>Selected work</h2><p>Industry projects from ESDEMC Technology and Parker Hannifin. Each one says what I did and what the team did.</p></div>
+<div class="filters" role="group" aria-label="Filter projects">
+<button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="design">Design</button><button aria-pressed="false" data-f="mfg">Manufacturing</button><button aria-pressed="false" data-f="test">Test</button><button aria-pressed="false" data-f="quality">Quality</button><button aria-pressed="false" data-f="data">Data</button>
+</div>
+
+<article id="case-relay" class="case feature" data-cat="design test">
+  <header class="case-head">
+    <p class="where">ESDEMC Technology, 2026</p>
+    <h3>Packaging a stackable 12-solenoid high-voltage relay</h3>
+    <p class="meta"><span class="status ok">Working build</span><span class="role">My part: mechanical packaging in SolidWorks. Testing was a team effort.</span></p>
+  </header>
+  <p class="tldr">Breakdown voltage went from about 1.4 kV to over 4 kV, past the 3.5 kV target, once the team changed the contact gap instead of adding insulation.</p>
+  <div class="case-body">
+    <div class="figs"><figure class="ph tall"><img src="../img/relay_top.png" alt="SolidWorks top view: two hexagonal clusters of six solenoids around central TNC contacts, twelve in total" loading="lazy"><figcaption>Top view: 2 × 6 solenoids</figcaption></figure><figure class="ph tall"><img src="../img/relay_front.png" alt="SolidWorks front section: solenoids, TNC connectors and bridging contacts" loading="lazy"><figcaption>Section: solenoid to contact</figcaption></figure><figure class="chart"><svg viewBox="0 0 560 196" role="img" aria-label="Breakdown voltage by design stage: the SMA switch rebuilt with TNC connectors held 1.4 to 3.6 kV, below the 3.5 kV target; the longer Delrin plunger passed 4 kV, above the target">
+<g class="ax"><line x1="190" y1="150" x2="540" y2="150"/>
+<line x1="190" y1="150" x2="190" y2="155"/><line x1="260" y1="150" x2="260" y2="155"/><line x1="330" y1="150" x2="330" y2="155"/><line x1="400" y1="150" x2="400" y2="155"/><line x1="470" y1="150" x2="470" y2="155"/><line x1="540" y1="150" x2="540" y2="155"/></g>
+<g class="tick"><text x="190" y="172">0</text><text x="260" y="172">1</text><text x="330" y="172">2</text><text x="400" y="172">3</text><text x="470" y="172">4</text><text x="540" y="172">5 kV</text></g>
+<line class="target" x1="435" y1="18" x2="435" y2="150"/><text class="tgt" x="439" y="28">3.5 kV target</text>
+<text class="lab" x="0" y="66">SMA switch rebuilt</text><text class="lab" x="0" y="82">with TNC connectors</text>
+<rect class="rng" x="288" y="58" width="154" height="20"/><text class="val" x="288" y="50">1.4–3.6 kV</text>
+<text class="lab" x="0" y="118">Longer Delrin plunger</text><text class="lab" x="0" y="134">(bigger contact gap)</text>
+<rect class="ok" x="190" y="112" width="280" height="20"/><path class="ok" d="M470,112 L486,122 L470,132 Z"/><text class="val okt" x="494" y="127">&gt;4 kV</text>
+</svg><figcaption>Team breakdown tests. Coating, tape and grease didn’t fix it; a bigger contact gap did.</figcaption></figure></div>
+    <div class="txt"><dl class="psr"><dt>Goal</dt><dd>A relay with TNC connectors that switches one input to six outputs and holds off −3.5 kV DC between contacts.</dd><dt>What I did</dt><dd>Packaged a hexagon of six latching solenoids whose plungers push bridging contacts onto the board: mounting, hole patterns, interference checks and the contact board’s CNC strategy. Two units always work together, so I designed one 3D-printed holder for all 12 on a tighter plunger pattern, sized to drop into an existing filter-module site.</dd><dt>Result</dt><dd>The new relay switches as designed. TDR testing then guided ground-plane and trace tuning.</dd><dt>Lesson</dt><dd>When fixes stop moving the number, change the architecture.</dd></dl><details><summary>Engineering details</summary><div class="det"><ol class="steps"><li>An SMA switch rebuilt with TNC connectors held only 1.4–3.6 kV, even with conformal coating, tape, deburring and dielectric grease.</li>
+<li>A longer Delrin plunger opened the contact gap and pushed breakdown past 4 kV.</li>
+<li>The team built that larger gap into a new architecture: latching solenoids that drop contacts onto a PCB. The first working prototype ran on Nov 10, 2026.</li>
+<li>TDR measurements then guided ground-plane and trace changes on the board.</li></ol></div></details></div>
+  </div>
+</article>
+<article id="case-fixture" class="case feature" data-cat="design mfg">
+  <header class="case-head">
+    <p class="where">ESDEMC Technology, June–July 2026</p>
+    <h3>Rev 3 forming fixture for thin copper ground cups</h3>
+    <p class="meta"><span class="status wip">Prototype</span><span class="role">My part: design, build and iteration.</span></p>
+  </header>
+  <p class="tldr">I turned a hand-held press concept into a guided toggle-clamp fixture that forms copper cups centered and returns on its own, then built the first trimming prototype.</p>
+  <div class="case-body">
+    <div class="figs"><figure class="ph "><img src="../img/fixture_concept.jpg" alt="Earlier press-style forming concept with a copper blank being trimmed by hand" loading="lazy"><figcaption>Before: pressed, then trimmed by hand</figcaption></figure><figure class="ph "><img src="../img/fixture_rev3.jpg" alt="Rev 3 fixture: toggle clamp beside a 3D-printed forming station with metal guide posts and springs" loading="lazy"><figcaption>Rev 3: guided, spring-return</figcaption></figure><figure class="ph "><img src="../img/cups.jpg" alt="Two formed copper ground cups" loading="lazy"><figcaption>Formed cups</figcaption></figure><figure class="ph "><img src="../img/trim_cut.jpg" alt="Trimming-stage prototype: toggle clamp holding the part on a printed die" loading="lazy"><figcaption>Trimming prototype</figcaption></figure></div>
+    <div class="txt"><dl class="psr"><dt>Problem</dt><dd>Copper blanks could be pressed with printed tooling, but hand positioning and hand trimming hurt alignment, edge quality and consistency.</dd><dt>What I did</dt><dd>Designed Rev 3 around a bench-mounted toggle clamp, four metal guide posts, spring return, an adjustable spindle, modular printed supports and front loading on a shared base.</dd><dt>Result</dt><dd>A working prototype that forms the cups. For trimming I wrote the requirements: accurate location, close flange support, a positive stop and hardened inserts.</dd><dt>Still open</dt><dd>Trimming validation and cup-to-cup repeatability.</dd></dl><details><summary>Engineering details</summary><div class="det"><table class="mt"><thead><tr><th>Choice</th><th>Why</th></tr></thead><tbody>
+<tr><td>Toggle clamp</td><td>A repeatable stroke from a stable, bench-mounted actuator</td></tr>
+<tr><td>Four metal guide posts</td><td>Stop the punch moving sideways, so the cup forms centered</td></tr>
+<tr><td>Compression springs</td><td>Return the tool after every stroke</td></tr>
+<tr><td>Modular printed supports</td><td>Change one part without rebuilding the fixture</td></tr>
+<tr><td>Shared base, front loading</td><td>Keep actuator and die aligned; load blanks quickly and safely</td></tr>
+<tr><td>Hardened inserts (trim stage)</td><td>Printed plastic can’t shear copper cleanly</td></tr></tbody></table></div></details></div>
+  </div>
+</article>
+<article id="case-failure" class="case feature" data-cat="quality test">
+  <header class="case-head">
+    <p class="where">Parker Hannifin, Sporlan Division, May 2025–January 2026</p>
+    <h3>Returned-valve failure analysis and root cause</h3>
+    <p class="meta"><span class="status ok">Completed</span><span class="role">My part: teardown, testing and root-cause work, with Quality, Manufacturing and Design Engineering.</span></p>
+  </header>
+  <p class="tldr">From about 90 returned units I found a new failure mode, built an inspection for it and confirmed it on 20+ more valves.</p>
+  <div class="case-body">
+    <div class="figs g3"><figure class="ph "><img src="../img/pk_leak.jpg" alt="Returned valve submerged during a bubble leak test" loading="lazy"><figcaption>Bubble leak test</figcaption></figure><figure class="ph "><img src="../img/pk_ballast.jpg" alt="Ballast teardown with points of blockage circled along the capillary" loading="lazy"><figcaption>Ballast teardown</figcaption></figure><figure class="ph "><img src="../img/pk_pin.jpg" alt="Valve pin under magnification showing surface deposits" loading="lazy"><figcaption>Pin deposits, magnified</figcaption></figure><figure class="ph "><img src="../img/pk_weld.jpg" alt="Four magnified views of tube-end weld cross-sections" loading="lazy"><figcaption>Weld sections</figcaption></figure><figure class="ph "><img src="../img/pk_internal.jpg" alt="Valve internals viewed under magnification" loading="lazy"><figcaption>Internals</figcaption></figure><figure class="ph "><img src="../img/pk_material.jpg" alt="Debris on a component with an alloy analysis reading of stainless steel" loading="lazy"><figcaption>Debris alloy check</figcaption></figure></div>
+    <div class="txt"><dl class="psr"><dt>Problem</dt><dd>Each returned valve, motor or actuator needed a verdict: manufacturing defect, wear, contamination or installation. The verdict drives warranty disposition and corrective action.</dd><dt>What I did</dt><dd>Tore down and tested about 90 returned units: pressure, leak, flow, dimensional and electrical checks against product requirements. Organized the findings with 5-Whys, Fishbone and FMEA.</dd><dt>Result</dt><dd>Found a new failure mode (ballast degradation), confirmed it on 20+ more valves and flagged a rise in weld failures to engineering. I presented findings to customers in credit and claim decisions.</dd></dl><details><summary>Engineering details</summary><div class="det"><p>A typical test battery: visual, external leak, seat leakage, friction, push-rod leakage, MOP, superheat, stroke, spring free length, then teardown.</p></div></details></div>
+  </div>
+</article>
+<article id="case-cnc" class="case" data-cat="mfg test">
+  <header class="case-head">
+    <p class="where">ESDEMC Technology, 2026</p>
+    <h3>Calibrating a CNC X-axis</h3>
+    <p class="meta"><span class="status ok">Verified</span><span class="role">My part: diagnosis, correction and re-measurement.</span></p>
+  </header>
+  <p class="tldr">Positioning error over a 300 mm move dropped from 0.765 mm to 0.040 mm, about 95% less, with no new hardware.</p>
+  <div class="case-body">
+    <div class="figs"><table class="mt big"><thead><tr><th></th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr><td>Commanded</td><td>300.000 mm</td><td>300.000 mm</td></tr>
+<tr><td>Measured</td><td>299.235 mm</td><td>300.040 mm</td></tr>
+<tr class="em"><td>Error</td><td>0.765 mm</td><td>0.040 mm</td></tr></tbody></table></div>
+    <div class="txt"><dl class="psr"><dt>Problem</dt><dd>A commanded 300 mm move travelled only 299.235 mm, enough to throw off hole placement and pockets.</dd><dt>What I did</dt><dd>Corrected the controller’s steps-per-unit from the measured travel, then ran the same move again.</dd><dt>Result</dt><dd>300.040 mm on re-measurement.</dd></dl><details><summary>Engineering details</summary><div class="det"><p class="formula">new steps/unit = old × commanded ÷ measured = old × 300 ÷ 299.235 ≈ 1.00256 × old</p></div></details></div>
+  </div>
+</article>
+<article id="case-pcb" class="case" data-cat="mfg">
+  <header class="case-head">
+    <p class="where">ESDEMC Technology, 2026</p>
+    <h3>CNC-machining the relay’s FR-4 contact board</h3>
+    <p class="meta"><span class="status wip">In progress</span><span class="role">My part: CAM programming and machine troubleshooting.</span></p>
+  </header>
+  <p class="tldr">I’m machining a copper-clad FR-4 board with six outer contacts and one center contact, and tracking down why the machine stutters on fine toolpaths.</p>
+  <div class="case-body">
+    <div class="figs"><pre class="code">; illustrative excerpt, surface clearing
+G1 X12.401 Y8.112
+G1 X12.407 Y8.119   ; tiny segment
+G1 X12.414 Y8.125   ; tiny segment
+; ... thousands more ...</pre></div>
+    <div class="txt"><dl class="psr"><dt>Problem</dt><dd>Large areas of copper and substrate must come off at shallow, tight depths without damaging small conductive features.</dd><dt>What I did</dt><dd>Built milling, pocketing and drilling toolpaths in Fusion 360 with a 2.5 mm flat end mill, tuning adaptive and offset roughing, stepover, tolerance and smoothing. When the machine kept stopping and starting, I read the posted G-code and tested whether thousands of short moves were overloading Mach3.</dd><dt>Next</dt><dd>Clear the remaining simulation warnings, then cut and inspect the board.</dd></dl></div>
+  </div>
+</article>
+<article id="case-cable" class="case" data-cat="design mfg">
+  <header class="case-head">
+    <p class="where">ESDEMC Technology, September 2026</p>
+    <h3>Two-stage wire trimming tool for relay cables</h3>
+    <p class="meta"><span class="status plan">Design stage</span><span class="role">My part: requirements, dimensions and SolidWorks model.</span></p>
+  </header>
+  <p class="tldr">A block with a centering bore and two indexed blade slots, so every shielded cable is stripped to the same lengths without measuring.</p>
+  <div class="case-body">
+    <div class="figs"><figure class="ph "><img src="../img/wiretool_cad.jpg" alt="SolidWorks model of the wire trimming tool with a cable bore and two numbered blade slots" loading="lazy"><figcaption>Tool model</figcaption></figure><figure class="ph "><img src="../img/wiretool_section.jpg" alt="Section view showing the cable bore and blade slots" loading="lazy"><figcaption>Section through the bore</figcaption></figure></div>
+    <div class="txt"><dl class="psr"><dt>Problem</dt><dd>Hand-measured cable prep gave varying strip lengths and risked nicking the braid or conductor.</dd><dt>What I did</dt><dd>Wrote the design document with acceptance criteria and modeled the tool.</dd><dt>Spec</dt><dd>Cut 1 at 6.0 mm from the end exposes the braid. Cut 2 at 3.0 mm from that base exposes the conductor, leaving about 3 mm of insulation. No conductor nicks; the braid must fold back cleanly.</dd><dt>Next</dt><dd>Validate on multiple samples against the acceptance criteria.</dd></dl></div>
+  </div>
+</article>
+<article id="case-rppm" class="case" data-cat="data quality">
+  <header class="case-head">
+    <p class="where">Parker Hannifin, Sporlan Division, 2025–2026</p>
+    <h3>Warranty-data checks and reporting automation</h3>
+    <p class="meta"><span class="status ok">Completed</span><span class="role">My part: the Python checker and Power BI reporting.</span></p>
+  </header>
+  <p class="tldr">A Python checker went through 95,965 rows of returns data and flagged the 3 records that broke the coding rule, the same way every time.</p>
+  <div class="case-body">
+    <div class="figs"><figure class="ph contain wide"><img src="../img/pk_output.jpg" alt="Terminal output: checked 95,965 rows, found 3 rows to recheck" loading="lazy"><figcaption>Actual run output</figcaption></figure></div>
+    <div class="txt"><dl class="psr"><dt>Problem</dt><dd>Plant quality metrics depend on complaint records being coded consistently, and recurring reports were processed by hand.</dd><dt>What I did</dt><dd>Automated recurring RPPM and defect-trend reporting in Power BI and Python. The checker reads the workbook read-only and flags rows marked “RPPM = No” whose fail code isn’t on the approved list.</dd><dt>Result</dt><dd>Faster, consistent reporting across plants, with the source data never modified.</dd></dl><details><summary>Engineering details</summary><div class="det"><pre class="code">for row in rppm_sheet:
+    if clean(row.RPPM) == "No" and row.fail_sub not in APPROVED:
+        flag(row.complaint_id, "RPPM likely incorrect")
+# writes flagged.xlsx plus a summary; source workbook untouched</pre></div></details></div>
+  </div>
+</article>
+<article id="case-clamp" class="case" data-cat="design test">
+  <header class="case-head">
+    <p class="where">ESDEMC Technology, 2026</p>
+    <h3>Why bolts lose clamp load in 3D-printed assemblies</h3>
+    <p class="meta"><span class="status plan">Analysis and test plan</span><span class="role">My part: the analysis and the test plan.</span></p>
+  </header>
+  <p class="tldr">Bolts torqued to spec slowly lost clamp force in printed parts. I modeled why, weighed five fixes and planned a test to pick one.</p>
+  <div class="case-body">
+    <div class="figs"><figure class="chart"><svg viewBox="0 14 440 200" role="img" aria-label="Bolted joint sketch: on the left, printed plastic parts carry the clamp load and creep thins the stack by delta; on the right, a metal compression limiter carries the load">
+<g fill="none" stroke="#1B2430" stroke-width="1.6">
+ <rect x="40" y="62" width="150" height="34" fill="#F1E4D3"/><rect x="40" y="96" width="150" height="34" fill="#F1E4D3"/>
+ <rect x="104" y="40" width="22" height="112" fill="#D9DFE6"/><rect x="88" y="28" width="54" height="14" fill="#D9DFE6"/><rect x="92" y="150" width="46" height="14" fill="#D9DFE6"/>
+ <rect x="240" y="62" width="150" height="34" fill="#F1E4D3"/><rect x="240" y="96" width="150" height="34" fill="#F1E4D3"/>
+ <rect x="296" y="62" width="38" height="68" fill="#9FAAB8"/>
+ <rect x="304" y="40" width="22" height="112" fill="#D9DFE6"/><rect x="288" y="28" width="54" height="14" fill="#D9DFE6"/><rect x="292" y="150" width="46" height="14" fill="#D9DFE6"/>
+</g>
+<g class="lab"><text x="40" y="188">Plastic carries the load:</text><text x="40" y="204" class="hl">creep thins the stack by δ</text>
+<text x="240" y="188">Metal sleeve carries the load:</text><text x="240" y="204" class="hl">plastic barely stressed</text>
+<text x="136" y="54">printed parts</text><text x="340" y="54">limiter</text></g></svg>
+<figcaption>Where the clamp load goes, before and after a compression limiter.</figcaption></figure></div>
+    <div class="txt"><dl class="psr"><dt>Mechanism</dt><dd>Under constant compression the polymer embeds and creeps, so the clamped stack gets thinner and the bolt relaxes.</dd><dt>Model</dt><dd>Bolt and part act as springs in series. A small thickness loss δ costs ΔF ≈ δ·k<sub>b</sub>k<sub>p</sub>/(k<sub>b</sub>+k<sub>p</sub>) of preload, so a stiff bolt on a thin stack loses a large share from hundredths of a millimeter.</dd><dt>Test plan</dt><dd>PLA, PETG and ABS, each with a plain washer, a Belleville washer and a compression limiter, at the same torque. Track retained load over time and temperature. Not yet measured.</dd></dl><details><summary>Engineering details</summary><div class="det"><table class="mt"><thead><tr><th>Fix</th><th>Why it helps</th><th>Trade-off</th></tr></thead><tbody>
+<tr><td>Metal compression limiter</td><td>Load goes through metal, not plastic</td><td>Extra part; needs a designed-in bore</td></tr>
+<tr><td>Belleville washer</td><td>Stored spring travel keeps tension as the joint settles</td><td>Limited travel</td></tr>
+<tr><td>Larger bearing area</td><td>Lower contact stress, less embedment</td><td>Needs space</td></tr>
+<tr><td>PETG, ABS or engineering polymers</td><td>Resist heat and creep better than PLA</td><td>Harder to print; cost</td></tr>
+<tr><td>Controlled re-torque</td><td>Recovers early settling</td><td>Doesn’t stop ongoing creep</td></tr></tbody></table></div></details></div>
+  </div>
+</article>
+</div></section>
+
+<section class="block" id="research"><div class="wrap">
+<div class="sec-head"><h2>Research</h2><p>Four undergraduate research roles: simulation, machine learning and flight hardware.</p></div>
+
+<article id="case-xweb" class="case" data-cat="sim">
+  <header class="case-head">
+    <p class="where">Materials Science and Engineering, Missouri S&T, July–December 2025</p>
+    <h3>Compression FEA of a hybrid-steel cylinder with internal X-webs</h3>
+    <p class="meta"><span class="status wip">Coarse runs solved</span><span class="role">My part: the Ansys Workbench models, under a faculty advisor.</span></p>
+  </header>
+  <p class="tldr">I built nonlinear compression models of a steel cylinder with internal webs, cut on its mid-plane so runs finish faster. Coarse-mesh runs solve; finer meshes are still open.</p>
+  <div class="case-body">
+    <div class="figs"><figure class="ph wide"><img src="../img/xweb_model.jpg" alt="Illustration: the full cylinder with its internal X-web cut on the mid-plane, and the half model with symmetry, top-face velocity and a compression-only support" loading="lazy"><figcaption>The full cylinder and the half model I ran (illustration, not to scale)</figcaption></figure></div>
+    <div class="txt"><dl class="psr"><dt>Material</dt><dd>Steel: E = 190 GPa, ν = 0.30, ρ = 7,900 kg/m³, with multilinear hardening from a 61-point test curve (about 1,567 to 2,149 MPa over 0–6% plastic strain).</dd><dt>Setup</dt><dd>Half model with symmetry on the cut face; compression-only support on one flat face and 0.05 mm/s velocity on the other; Hex Dominant meshing with local refinement.</dd><dt>Status</dt><dd>Coarse-mesh implicit runs solved. Still open: finer meshes, a mesh-convergence study, the explicit model and comparison with test data.</dd></dl><details><summary>Engineering details</summary><div class="det"><p>Problems I worked through: unscoped mesh controls, Hex Dominant failures, pyramid and triangle warnings, rigid-body and MPC constraint conflicts, remote boundary conditions scoped to too many elements, and “energy too high” in Explicit Dynamics.</p>
+<p>For Explicit, the hardening curve had to be cut to 10 points. A rough stable time step for 0.5 mm elements is about 8.8 × 10<sup>−8</sup> s (wave speed about 5,690 m/s), which is why quasi-static explicit runs need mass or time scaling.</p></div></details></div>
+  </div>
+</article>
+
+<article id="case-wham" class="case" data-cat="sim data">
+  <header class="case-head">
+    <p class="where">Wind Hazard Mitigation Laboratory, Missouri S&T, 2026</p>
+    <h3>Tornado CFD and machine-learning surrogates</h3>
+    <p class="meta"><span class="status ok">240+ simulations run</span><span class="role">My part: simulations, data pipelines and model experiments, in a lab team.</span></p>
+  </header>
+  <p class="tldr">I ran 240+ Fluent tornado simulations and trained neural networks that try to predict a tornado’s pressure and velocity field without running CFD.</p>
+  <div class="case-body">
+    <div class="figs"><figure class="chart"><svg viewBox="0 0 600 150" role="img" aria-label="Workflow: Fluent tornado simulations produce pressure and velocity fields, which train neural surrogate models that estimate the field for new tornado cases in seconds">
+<g class="box"><rect x="2" y="30" width="128" height="78"/><rect x="158" y="30" width="128" height="78"/><rect x="314" y="30" width="128" height="78"/><rect x="470" y="30" width="128" height="78"/></g>
+<g class="arr"><path d="M130,69 L152,69 M146,63 L152,69 L146,75"/><path d="M286,69 L308,69 M302,63 L308,69 L302,75"/><path d="M442,69 L464,69 M458,63 L464,69 L458,75"/></g>
+<g class="bt"><text x="66" y="62">Fluent runs</text><text x="66" y="82">240+ cases</text>
+<text x="222" y="62">Field export</text><text x="222" y="82">p, vr, vθ, vz</text>
+<text x="378" y="62">Neural surrogate</text><text x="378" y="82">MLP, LDNet</text>
+<text x="534" y="62">New tornado</text><text x="534" y="82">field in seconds</text></g>
+<text class="cap2" x="2" y="140">Goal of the lab workflow: replace many slow CFD runs with a fast learned model.</text>
+</svg></figure></div>
+    <div class="txt"><dl class="psr"><dt>Simulations</dt><dd>2D axisymmetric swirl in Fluent with SST k–ω: SpaceClaim geometry, mesh reuse, setup, convergence checks and export. I extended the lab’s parametric dataset with 80 more cases.</dd><dt>Models</dt><dd>Built a pipeline that turns contour images into velocity data, trained an LDNet (neural-ODE) model on a 1.1-million-point case, and tested how well a model generalizes to tornado cases it never saw.</dd><dt>What I learned</dt><dd>Adding physics residuals to the loss made predictions worse here; regularization and ensembles helped. A model can look good on one case and still fail on new ones.</dd></dl><details><summary>Engineering details</summary><div class="det"><p>Also: a physics-informed neural network warm-up on the Kovasznay flow benchmark, adaptive spatial sampling during training, and a review of three delivered 3D Fluent cases against the researcher’s specification, which caught an outlet set as a wall and a time step 100× too large.</p>
+<p class="small">Accuracy figures and lab images are available on request, with the lab’s approval.</p></div></details></div>
+  </div>
+</article>
+
+<div class="minis">
+  <article class="mini" id="case-balloon">
+    <figure class="ph "><img src="../img/balloon_launch.jpg" alt="High-altitude balloon climbing into a clear sky, trailing a parachute and a string of payload boxes" loading="lazy"><figcaption>Launch day</figcaption></figure>
+    <div><p class="where">NASA Nationwide Eclipse Ballooning Project, January–June 2025</p>
+    <h3>Balloon payload flown to about 35 km</h3>
+    <p>I integrated radiation and atmospheric sensors on Arduino data acquisition, wired and mounted them, ground-tested the payload and helped prepare the launch. Afterward I analyzed cosmic-ray variation in the flight data in MATLAB and Python.</p></div>
+  </article>
+  <article class="mini" id="case-phlai">
+    <div><p class="where">Physical AI Laboratory (PHLAI), Missouri S&amp;T, September 2024–June 2025</p>
+    <h3>Machine learning for aircraft design</h3>
+    <p>Python and CUDA models that predict aerodynamic performance for aircraft and eVTOL design, so fewer expensive CFD runs are needed. I worked with B-spline airfoil shapes and generative models, and presented progress to the lab.</p></div>
+  </article>
+</div>
+</div></section>
+
+<section class="block" id="experience"><div class="wrap">
+<div class="sec-head"><h2>Experience</h2></div>
+<div class="jobs">
+<div class="job"><p class="when">May 2026 – now<span>Rolla, MO</span></p>
+<div><h3>Mechanical Engineering Design Intern</h3><p class="org">ESDEMC Technology LLC, high-voltage ESD and EMC test equipment</p>
+<ul><li>100+ 3D models, drawings and assembly instructions in SolidWorks and Fusion 360 for test products, fixtures and production processes.</li>
+<li>Relay packaging, the Rev 3 forming fixture, CNC calibration and drilling setups (G54 offsets, G43 tool-length compensation, peck cycles).</li>
+<li>Current-probe builds: vector network analyzer characterization, resistance measurement, soldering and precision assembly.</li></ul></div><div></div></div>
+<div class="job"><p class="when">May 2025 – Jan 2026<span>Washington, MO</span></p>
+<div><h3>Quality Engineering Co-op</h3><p class="org">Parker Hannifin, Sporlan Division, refrigeration and HVAC flow controls</p>
+<ul><li>Teardown and testing of about 90 returned units; root cause with 5-Whys, Fishbone and FMEA.</li>
+<li>Automated RPPM and defect-trend reporting in Power BI and Python across plants.</li>
+<li>Inventor models and drawings for inspection and design-change records; presented failure analyses to customers.</li></ul></div>
+<figure class="ph "><img src="../img/parker_sporlan.jpg" alt="Aditya beside the Sporlan, Division of Parker sign in Washington, Missouri" loading="lazy"><figcaption>At Parker Sporlan</figcaption></figure></div>
+</div>
+</div></section>
+
+<section class="block" id="skills"><div class="wrap">
+<div class="sec-head"><h2>Skills, with where I used them</h2></div>
+<table class="skills"><tbody>
+<tr><th>CAD and drawings</th><td>SolidWorks, Fusion 360, Autodesk Inventor, AutoCAD; drawings, GD&amp;T fundamentals, design for manufacturing<span class="ev"><a href="#case-relay">Relay</a>, <a href="#case-fixture">fixture</a>, <a href="#case-cable">wire tool</a>, 100+ ESDEMC models</span></td></tr>
+<tr><th>Manufacturing</th><td>CNC programming and G-code, Fusion 360 CAM, Mach3, 3D printing, fixture and tooling design<span class="ev"><a href="#case-cnc">CNC calibration</a>, <a href="#case-pcb">FR-4 board</a>, <a href="#case-fixture">fixture</a></span></td></tr>
+<tr><th>Test and quality</th><td>Pressure, leak, flow, dimensional and electrical testing; vector network analyzer; FMEA, 5-Whys, Fishbone<span class="ev"><a href="#case-failure">Failure analysis</a>, probe builds</span></td></tr>
+<tr><th>Simulation</th><td>Ansys Fluent, Ansys Workbench (structural, explicit), SpaceClaim, Fluent Meshing<span class="ev"><a href="#case-wham">Tornado CFD</a>, <a href="#case-xweb">X-web FEA</a></span></td></tr>
+<tr><th>Programming and data</th><td>Python, PyTorch, CUDA, MATLAB, Power BI, Excel, Arduino<span class="ev"><a href="#case-rppm">Reporting automation</a>, <a href="#case-wham">ML surrogates</a>, <a href="#case-balloon">balloon payload</a></span></td></tr>
+</tbody></table>
+</div></section>
+
+<section class="block" id="about"><div class="wrap"><div class="sec-head"><h2>About</h2></div><div class="about">
+<div>
+<p>I grew up in Kathmandu, Nepal, and came to Missouri S&amp;T for mechanical engineering. I like the whole loop: model a part, make it, test it, and find out why it failed.</p>
+<p>So far that has taken me from a warranty lab, explaining failures to customers, to a design bench, building the fixtures and CNC setups that make parts. Away from the desk I’m usually trekking or climbing, or playing soccer, basketball, cricket or badminton.</p>
+<p>Provost Scholarship ($15,000 a year) and Dean’s List.</p></div>
+<ul class="lead-list">
+<li><b>Cornerstone Peer Mentor, Missouri S&amp;T</b><span>Mentor 15 first-year engineers; built resource guides, a support-request form and an automated progress tracker. 2025–now</span></li>
+<li><b>Treasurer, Nepali Student Association</b><span>2026–now</span></li>
+<li><b>Grader, AE 5760 Probabilistic Engineering Design</b><span>Also a tutor with Knack. 2025</span></li>
+<li><b>Student Ambassador, Mechanical and Aerospace Engineering</b><span>Tours for prospective students. 2024–25</span></li>
+<li><b>Youth Coordinator, Nepal Red Cross Society</b><span>Fundraising, COVID-19 response, blood drives. 2021–23</span></li>
+</ul>
+</div></div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+<h2>Looking for a Summer 2027 internship</h2>
+<p>Mechanical design, manufacturing, test or quality, May to August 2027, anywhere in the U.S. Email is the fastest way to reach me, and I’m happy to send a resume tailored to your role.</p>
+<div class="row"><a class="btn primary" href="mailto:ayrqb@mst.edu">ayrqb@mst.edu</a><a class="btn" href="https://www.linkedin.com/in/ad-yadav" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="../Aditya_Yadav_Resume.pdf" download>Download resume</a><a class="btn" href="../Aditya_Yadav_Portfolio.pdf" download>PDF portfolio</a></div>
+</div></section>
+<p class="foot wrap">© 2026 Aditya Yadav, Rolla, Missouri</p>
+
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged image"><img alt=""><p></p></div>
+<script>
+(function(){
+ var lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('p');
+ document.querySelectorAll('.ph').forEach(function(f){f.addEventListener('click',function(){var i=f.querySelector('img');im.src=i.src;im.alt=i.alt;cap.textContent=(f.querySelector('figcaption')||{}).textContent||'';lb.classList.add('open');});});
+ lb.addEventListener('click',function(){lb.classList.remove('open');});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open');});
+ var btns=document.querySelectorAll('.filters button'),cases=document.querySelectorAll('#work .case');
+ btns.forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f;
+  btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+  cases.forEach(function(c){c.hidden=!(f==='all'||c.dataset.cat.split(' ').indexOf(f)>-1);});});});
+})();
+</script>
+</body></html>
