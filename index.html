@@ -127,6 +127,8 @@ pre.code{margin:0;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;backgroun
 .chart .box rect{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}.chart .arr path{fill:none;stroke:var(--ink);stroke-width:2}
 .chart .bt text{font-size:15px;fill:var(--ink);text-anchor:middle}.chart .bt text:nth-child(even){fill:var(--mute);font-size:14px}
 .chart .cap2{font-size:14px;fill:var(--mute)}
+.chart .band{fill:#DCE4F5}.chart .valw{font-size:15px;fill:#fff;font-weight:600}.chart .vald{font-size:15px;fill:var(--ink);font-weight:600}
+.tnote{font-size:14px;color:var(--mute);margin-top:6px}
 .small{font-size:15px;color:var(--mute)}
 .minis{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;padding-top:40px;border-top:1px solid var(--line)}
 .mini{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:start}
@@ -208,7 +210,7 @@ table.skills td .ev{display:block;font-size:15px;color:var(--mute);margin-top:2p
 
 <section class="ledger" aria-labelledby="led"><div class="wrap">
 <h2 id="led">Measured results</h2>
-<table><tbody><tr><th scope="row">Relay breakdown voltage (team test)</th><td class="v"><span class="from">1.4 kV</span><span class="to-arrow" aria-hidden="true"></span><span class="to">4 kV+</span></td><td class="n">target 3.5 kV</td><td class="p"><a href="#case-relay">High-voltage relay</a></td></tr><tr><th scope="row">CNC X-axis error over 300 mm</th><td class="v"><span class="from">0.765 mm</span><span class="to-arrow" aria-hidden="true"></span><span class="to">0.040 mm</span></td><td class="n">about 95% less</td><td class="p"><a href="#case-cnc">CNC calibration</a></td></tr><tr><th scope="row">Returned units torn down</th><td class="v"><span class="to">~90</span></td><td class="n">one new failure mode, confirmed on 20+ more</td><td class="p"><a href="#case-failure">Failure analysis</a></td></tr><tr><th scope="row">Returns-data rows checked by script</th><td class="v"><span class="to">95,965</span></td><td class="n">3 flagged for recheck</td><td class="p"><a href="#case-rppm">Reporting automation</a></td></tr><tr><th scope="row">Tornado CFD simulations run</th><td class="v"><span class="to">240+</span></td><td class="n">datasets for ML surrogates</td><td class="p"><a href="#case-wham">Tornado CFD</a></td></tr><tr><th scope="row">Balloon payload altitude</th><td class="v"><span class="to">35 km</span></td><td class="n">about 115,000 ft</td><td class="p"><a href="#case-balloon">NASA balloon</a></td></tr></tbody></table>
+<table><tbody><tr><th scope="row">Relay breakdown voltage (team test)</th><td class="v"><span class="from">1.4 kV</span><span class="to-arrow" aria-hidden="true"></span><span class="to">4 kV+</span></td><td class="n">target 3.5 kV</td><td class="p"><a href="#case-relay">High-voltage relay</a></td></tr><tr><th scope="row">CNC X-axis error over 300 mm</th><td class="v"><span class="from">0.765 mm</span><span class="to-arrow" aria-hidden="true"></span><span class="to">0.040 mm</span></td><td class="n">about 95% less</td><td class="p"><a href="#case-cnc">CNC calibration</a></td></tr><tr><th scope="row">Current probe sensitivity</th><td class="v"><span class="from">0.284 V/A</span><span class="to-arrow" aria-hidden="true"></span><span class="to">1.005 V/A</span></td><td class="n">target 1 V/A; model within 0.02 dB</td><td class="p"><a href="#case-probe">Current probe</a></td></tr><tr><th scope="row">Returned units torn down</th><td class="v"><span class="to">~90</span></td><td class="n">one new failure mode, confirmed on 20+ more</td><td class="p"><a href="#case-failure">Failure analysis</a></td></tr><tr><th scope="row">Returns-data rows checked by script</th><td class="v"><span class="to">95,965</span></td><td class="n">3 flagged for recheck</td><td class="p"><a href="#case-rppm">Reporting automation</a></td></tr><tr><th scope="row">Tornado CFD simulations run</th><td class="v"><span class="to">240+</span></td><td class="n">datasets for ML surrogates</td><td class="p"><a href="#case-wham">Tornado CFD</a></td></tr><tr><th scope="row">Balloon payload altitude</th><td class="v"><span class="to">35 km</span></td><td class="n">about 115,000 ft</td><td class="p"><a href="#case-balloon">NASA balloon</a></td></tr></tbody></table>
 <p class="src">Each number links to the project it comes from. Team results are marked as team results.</p>
 </div></section>
 
@@ -270,6 +272,43 @@ table.skills td .ev{display:block;font-size:15px;color:var(--mute);margin-top:2p
   <div class="case-body">
     <div class="figs g3"><figure class="ph "><img src="img/pk_leak.jpg" alt="Returned valve submerged during a bubble leak test" loading="lazy"><figcaption>Bubble leak test</figcaption></figure><figure class="ph "><img src="img/pk_ballast.jpg" alt="Ballast teardown with points of blockage circled along the capillary" loading="lazy"><figcaption>Ballast teardown</figcaption></figure><figure class="ph "><img src="img/pk_pin.jpg" alt="Valve pin under magnification showing surface deposits" loading="lazy"><figcaption>Pin deposits, magnified</figcaption></figure><figure class="ph "><img src="img/pk_weld.jpg" alt="Four magnified views of tube-end weld cross-sections" loading="lazy"><figcaption>Weld sections</figcaption></figure><figure class="ph "><img src="img/pk_internal.jpg" alt="Valve internals viewed under magnification" loading="lazy"><figcaption>Internals</figcaption></figure><figure class="ph "><img src="img/pk_material.jpg" alt="Debris on a component with an alloy analysis reading of stainless steel" loading="lazy"><figcaption>Debris alloy check</figcaption></figure></div>
     <div class="txt"><dl class="psr"><dt>Problem</dt><dd>Each returned valve, motor or actuator needed a verdict: manufacturing defect, wear, contamination or installation. The verdict drives warranty disposition and corrective action.</dd><dt>What I did</dt><dd>Tore down and tested about 90 returned units: pressure, leak, flow, dimensional and electrical checks against product requirements. Organized the findings with 5-Whys, Fishbone and FMEA.</dd><dt>Result</dt><dd>Found a new failure mode (ballast degradation), confirmed it on 20+ more valves and flagged a rise in weld failures to engineering. I presented findings to customers in credit and claim decisions.</dd></dl><details><summary>The test battery</summary><div class="det"><p>A typical test battery: visual, external leak, seat leakage, friction, push-rod leakage, MOP, superheat, stroke, spring free length, then teardown.</p></div></details></div>
+  </div>
+</article>
+<article id="case-probe" class="case" data-cat="test design">
+  <header class="case-head">
+    <p class="where">ESDEMC Technology, December 2026</p>
+    <h3>Tuning a broadband current probe to 1 V/A</h3>
+    <p class="meta"><span class="status ok">In spec, one unit</span><span class="role">My part: rebuild, resistor rework, VNA testing and the prediction model.</span></p>
+  </header>
+  <p class="tldr">Four resistor-network builds took a rebuilt current probe from 0.284 to 1.005 V/A against a 1 V/A target. My corrected model predicted the final build within 0.02 dB.</p>
+  <div class="case-body">
+    <div class="figs"><figure class="chart"><svg viewBox="0 0 560 250" role="img" aria-label="Probe sensitivity by build against the 1 V/A target and its plus or minus 0.45 dB band: build 1 0.284 V/A, build 2 0.902, build 3 0.973 inside the band near its low edge, build 4 1.005 near the center">
+<rect class="band" x="492.1" y="14" width="33.0" height="188"/>
+<line class="target" x1="508.2" y1="14" x2="508.2" y2="202"/>
+<text class="tgt" x="502.2" y="10" text-anchor="end">1 V/A target, ±0.45 dB band</text>
+<g class="ax"><line x1="190" y1="202" x2="540" y2="202"/><line x1="190.0" y1="202" x2="190.0" y2="207"/><line x1="269.5" y1="202" x2="269.5" y2="207"/><line x1="349.1" y1="202" x2="349.1" y2="207"/><line x1="428.6" y1="202" x2="428.6" y2="207"/><line x1="508.2" y1="202" x2="508.2" y2="207"/></g>
+<g class="tick"><text x="190.0" y="224">0</text><text x="269.5" y="224">0.25</text><text x="349.1" y="224">0.5</text><text x="428.6" y="224">0.75</text><text x="508.2" y="224">1 V/A</text></g>
+<text class="lab" x="0" y="44">Build 1</text>
+<text class="val" x="0" y="61">original network</text>
+<rect class="rng" x="190" y="30" width="90.4" height="20"/>
+<text class="val" x="286.4" y="45" text-anchor="start">0.284</text>
+<text class="lab" x="0" y="88">Build 2</text>
+<rect class="rng" x="190" y="74" width="287.0" height="20"/>
+<text class="vald" x="471.0" y="89" text-anchor="end">0.902</text>
+<text class="lab" x="0" y="132">Build 3</text>
+<text class="val" x="0" y="149">passes spec</text>
+<rect class="ok" x="190" y="118" width="309.6" height="20"/>
+<text class="valw" x="493.6" y="133" text-anchor="end">0.973</text>
+<text class="lab" x="0" y="176">Build 4</text>
+<text class="val" x="0" y="193">centered</text>
+<rect class="ok" x="190" y="162" width="319.8" height="20"/>
+<text class="valw" x="503.8" y="177" text-anchor="end">1.005</text>
+</svg><figcaption>Measured on a vector network analyzer, 500 Hz–3 GHz. Build 3 already passed; build 4 moved to the center of the band.</figcaption></figure><table class="mt"><thead><tr><th>Step</th><th>Predicted (dB)</th><th>Measured (dB)</th><th>Ratio</th></tr></thead><tbody>
+<tr><td>Build 1 → 2</td><td>+11.29</td><td>+10.05</td><td>0.89</td></tr>
+<tr><td>Build 2 → 3</td><td>+0.90</td><td>+0.66</td><td>0.73</td></tr>
+<tr class="em"><td>Build 4, corrected</td><td>−33.958</td><td>−33.937</td><td>0.02 off</td></tr></tbody></table><p class="tnote">Ratio = measured shift ÷ predicted shift, the correction factor k.</p></div>
+    <div class="txt"><dl class="psr"><dt>Problem</dt><dd>The rebuilt probe read 0.284 V/A. The spec is 1 V/A within ±0.45 dB (a −34 dB plateau in a 50 Ω system), checked from 500 Hz to 3 GHz.</dd><dt>What I did</dt><dd>Reworked the probe’s surface-mount parallel resistor pairs, checked each with a multimeter and measured every build on a Keysight E5061B network analyzer (S21, S31). I predicted each new resistance from the dB gap, then scaled the prediction by how much of the last predicted shift actually showed up.</dd><dt>Result</dt><dd>Build 3 passed. My supervisor asked for the design to be centered for production variation, so build 4 moved to 1.005 V/A, 0.02 dB from my prediction. The smaller margin to a spec limit grew from 0.233 to 0.387 dB, about 66% more.</dd><dt>Trade-off</dt><dd>Build 4’s usable bandwidth is narrower than build 3’s, which has to be weighed before the design is fixed.</dd><dt>Next</dt><dd>Build several probes the same way and measure the unit-to-unit spread. One unit and one prediction don’t show repeatability yet.</dd></dl><details><summary>The model and its correction</summary><div class="det"><p class="formula">R<sub>new</sub> = R<sub>old</sub> × 10<sup>(P<sub>target</sub> − P<sub>old</sub>) / 20k</sup></p>
+<p>P is the plateau in dB. With k = 1 this is the ideal relation. The first change delivered 89% of the predicted shift and the second 73%, so I set k from the latest measurement. The model then asked for about 12.6 Ω; I built the closest pair from stock resistors.</p></div></details></div>
   </div>
 </article>
 <article id="case-cnc" class="case" data-cat="mfg test">
@@ -421,7 +460,7 @@ G1 X12.414 Y8.125   ; tiny segment
 <div><h3>Mechanical Engineering Design Intern</h3><p class="org">ESDEMC Technology LLC, high-voltage ESD and EMC test equipment</p>
 <ul><li>100+ 3D models, drawings and assembly instructions in SolidWorks and Fusion 360 for test products, fixtures and production processes.</li>
 <li>Relay packaging, the Rev 3 forming fixture, CNC calibration and drilling setups (G54 offsets, G43 tool-length compensation, peck cycles).</li>
-<li>Current-probe builds: vector network analyzer characterization, resistance measurement, soldering and precision assembly.</li></ul></div><div></div></div>
+<li>Current-probe tuning: four surface-mount resistor-network builds to 1.005 V/A (target 1 V/A), measured on a vector network analyzer.</li></ul></div><div></div></div>
 <div class="job"><p class="when">May 2025 – Jan 2026<span>Washington, MO</span></p>
 <div><h3>Quality Engineering Co-op</h3><p class="org">Parker Hannifin, Sporlan Division, refrigeration and HVAC flow controls</p>
 <ul><li>Teardown and testing of about 90 returned units; root cause with 5-Whys, Fishbone and FMEA.</li>
